@@ -15,12 +15,11 @@
         "esModuleInterop": true,
         "exactOptionalPropertyTypes": true,
         "incremental": true,
-        "jsx": "react",
         "lib": [
             "dom",
             "es2021"
         ],
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "noEmit": true,  // we only use `tsc` for type checking
         "strict": true,
         "target": "es2021",

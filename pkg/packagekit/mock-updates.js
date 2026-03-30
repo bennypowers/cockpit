@@ -1,6 +1,6 @@
 /*
  * Mock "available updates" entries for interactively testing layout changes with large updates
- * To use it, import it in updates.jsx:
+ * To use it, import it in updates.ts:
  *
  *    import { injectMockUpdates } from "./mock-updates.js";
  *

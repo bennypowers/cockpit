@@ -9,11 +9,13 @@
   <link href="../../static/branding.css" rel="stylesheet" />
   <script type="text/javascript" src="../base1/cockpit.js"></script>
   <script type="text/javascript" src="../base1/po.js"></script>
-  <script type="text/javascript" src="overview.js"></script>
   <script type="text/javascript" src="po.js"></script>
   <script src="../manifests.js"></script>
 </head>
 <body class="pf-v6-m-tabular-nums">
-  <div class="ct-page-fill" id="overview"></div>
+    <cockpit-dialogs>
+        <overview-page></overview-page>
+    </cockpit-dialogs>
+    <script type="module" src="overview.js"></script>
 </body>
 </html>

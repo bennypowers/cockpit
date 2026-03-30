@@ -1,0 +1,79 @@
+/* pf-v6-table elements render to light DOM and use pf-v6-c-table CSS classes
+   from the global PatternFly stylesheet. These are minimal host-level styles. */
+
+pf-v6-table {
+    display: table;
+    width: 100%;
+}
+
+pf-v6-thead {
+    display: table-header-group;
+}
+
+pf-v6-tbody {
+    display: table-row-group;
+}
+
+pf-v6-tr {
+    display: table-row;
+}
+
+pf-v6-tr[expandable] {
+    display: contents;
+}
+
+pf-v6-tr[expandable] > [role="row"] {
+    display: table-row;
+}
+
+pf-v6-tr[expandable] > .pf-v6-c-table__expandable-row {
+    display: table-row;
+}
+
+pf-v6-tr[expandable] > .pf-v6-c-table__expandable-row:not(.pf-m-expanded) {
+    display: none;
+}
+
+pf-v6-th {
+    display: table-cell;
+}
+
+pf-v6-td {
+    display: table-cell;
+}
+
+pf-v6-caption {
+    display: table-caption;
+}
+
+/* Sort button styling */
+pf-v6-th .pf-v6-c-table__button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pf-v6-global--spacer--xs, 0.25rem);
+}
+
+pf-v6-th .pf-v6-c-table__sort-indicator {
+    display: inline-flex;
+    opacity: 0.4;
+}
+
+pf-v6-th[sort-direction] .pf-v6-c-table__sort-indicator {
+    opacity: 1;
+}
+
+/* Toggle button in expandable rows */
+pf-v6-tr .pf-v6-c-table__toggle .pf-v6-c-table__toggle-icon {
+    display: inline-flex;
+    transition: transform 0.2s;
+}
+
+pf-v6-tr[expanded] .pf-v6-c-table__toggle .pf-v6-c-table__toggle-icon {
+    transform: rotate(90deg);
+}

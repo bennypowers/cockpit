@@ -14,11 +14,13 @@ SPDX-License-Identifier: LGPL-2.1-or-later
 
   <script src="../base1/cockpit.js"></script>
   <script src="../base1/po.js"></script>
-  <script src="updates.js"></script>
   <script src="po.js"></script>
 </head>
 <body class="pf-v6-m-tabular-nums">
-    <div class="ct-page-fill" id="app"></div>
+    <cockpit-dialogs>
+        <pk-updates-page></pk-updates-page>
+    </cockpit-dialogs>
+    <script type="module" src="updates.js"></script>
 </body>
 
 </html>

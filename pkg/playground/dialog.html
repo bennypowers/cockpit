@@ -6,9 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="dialog.css" type="text/css" rel="stylesheet" />
     <script src="../base1/cockpit.js"></script>
-    <script src="dialog.js"></script>
   </head>
   <body class="pf-v6-m-tabular-nums">
-    <div id="app" />
+    <cockpit-dialogs>
+      <div class="pf-v6-c-page no-masthead-sidebar">
+        <section class="pf-v6-c-page__main-section">
+          <example-button></example-button>
+          <simple-example-buttons></simple-example-buttons>
+        </section>
+      </div>
+    </cockpit-dialogs>
+    <script src="dialog.js"></script>
   </body>
 </html>

@@ -16,7 +16,7 @@ const useWasm = os.arch() != 'x64';
 child_process.spawnSync('tools/node-modules', ['make_package_lock_json'], { stdio: 'inherit' });
 
 // List of directories to use when resolving import statements
-const nodePaths = ['pkg/lib'];
+const nodePaths = ['pkg/lib', '_vendor'];
 
 // context options for distributed pages in dist/
 const pkgOptions = {
@@ -142,6 +142,7 @@ async function build() {
     const cockpitPoEsbuildPlugin = (await import('./pkg/lib/cockpit-po-plugin.js')).cockpitPoEsbuildPlugin;
     const cockpitRsyncEsbuildPlugin = (await import('./pkg/lib/cockpit-rsync-plugin.js')).cockpitRsyncEsbuildPlugin;
     const cockpitTestHtmlPlugin = (await import('./pkg/lib/esbuild-test-html-plugin.js')).cockpitTestHtmlPlugin;
+    const { litCssPlugin } = await import('esbuild-plugin-lit-css');
 
     const { entryPoints, assetFiles, redhat_fonts } = getFiles(args.onlydir);
     const tests = getTestFiles();
@@ -152,6 +153,7 @@ async function build() {
     ];
 
     const pkgPlugins = [
+        litCssPlugin({ filter: /_vendor\/.*\.css$/i }),
         cockpitJSResolvePlugin,
         sassPlugin({
             loadPaths: [...nodePaths, 'node_modules'],

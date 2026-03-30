@@ -2,12 +2,10 @@
  * Copyright (C) 2013 Red Hat, Inc.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
-import React from "react";
 import cockpit from 'cockpit';
+import { html } from 'lit';
 
-import { Button } from "@patternfly/react-core/dist/esm/components/Button/index.js";
-
-import { fmt_to_fragments } from 'utils.jsx';
+import { fmt_to_html } from 'utils.js';
 import * as utils from './utils.js';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -1616,10 +1614,9 @@ export function is_managed(dev) {
 }
 
 function render_interface_link(iface) {
-    return <Button variant='link' tabindex="0"
-                   isInline
-                   onClick={() => cockpit.location.go([iface])}>{iface}
-    </Button>;
+    return html`<pf-v6-button variant="link" inline
+                   tabindex="0"
+                   @click=${() => cockpit.location.go([iface])}>${iface}</pf-v6-button>`;
 }
 
 export function device_state_text(dev) {
@@ -1655,7 +1652,7 @@ export function render_active_connection(dev, with_link, hide_link_local) {
     const con = dev.ActiveConnection;
 
     if (con && con.Group) {
-        return fmt_to_fragments(_("Part of $0"), with_link ? render_interface_link(con.Group.Interface) : con.Group.Interface);
+        return fmt_to_html(_("Part of $0"), with_link ? render_interface_link(con.Group.Interface) : con.Group.Interface);
     }
 
     const ip4config = con ? con.Ip4Config : dev.Ip4Config;

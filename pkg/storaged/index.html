@@ -3,7 +3,6 @@
 Copyright (C) 2015 Red Hat, Inc.
 SPDX-License-Identifier: LGPL-2.1-or-later
 -->
-
 <html>
 <head>
     <title translate="yes">Storage</title>
@@ -15,10 +14,9 @@ SPDX-License-Identifier: LGPL-2.1-or-later
     <script src="../base1/po.js"></script>
     <script src="../manifests.js"></script>
     <script src="po.js"></script>
-    <script src="storaged.js"></script>
 </head>
-<body class="pf-v6-m-tabular-nums">
-    <div class="ct-page-fill" id="storage">
-    </div>
+<body class="pf-v6-m-tabular-nums" hidden>
+    <storaged-application></storaged-application>
+    <script type="module" src="storaged.js"></script>
 </body>
 </html>

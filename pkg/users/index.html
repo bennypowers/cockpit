@@ -14,10 +14,9 @@ SPDX-License-Identifier: LGPL-2.1-or-later
     <script src="../base1/cockpit.js"></script>
     <script src="../base1/po.js"></script>
     <script src="po.js"></script>
-    <script src="users.js"></script>
 </head>
-<body class="pf-v6-m-tabular-nums">
-    <div class="ct-page-fill" id="page">
-    </div>
+<body class="pf-v6-m-tabular-nums" hidden>
+    <cockpit-accounts-page class="ct-page-fill" id="page"></cockpit-accounts-page>
+    <script type="module" src="users.js"></script>
 </body>
 </html>

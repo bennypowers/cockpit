@@ -12,9 +12,18 @@ SPDX-License-Identifier: LGPL-2.1-or-later
     <script type="text/javascript" src="../base1/cockpit.js"></script>
     <script type="text/javascript" src="../base1/po.js"></script>
     <script type="text/javascript" src="po.js"></script>
-    <script type="text/javascript" src="sosreport.js"></script>
   </head>
   <body class="pf-v6-m-tabular-nums">
-    <div class="ct-page-fill" id="app"></div>
+    <cockpit-dialogs>
+      <pf-v6-page class="pf-m-no-sidebar">
+        <pf-v6-page-main>
+          <div class="pf-v6-l-flex pf-m-align-items-center" style="padding: var(--pf-v6-global--spacer--md)">
+            <h2 class="pf-v6-u-font-size-3xl" translate="yes">System diagnostics</h2>
+          </div>
+        </pf-v6-page-main>
+        <sos-body></sos-body>
+      </pf-v6-page>
+    </cockpit-dialogs>
+    <script type="module" src="sosreport.js"></script>
   </body>
 </html>
