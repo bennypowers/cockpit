@@ -378,6 +378,13 @@ Elements available in `@../cem/serve/elements/`:
 ### ~~Stale import paths~~ (fixed)
 All 71 `.jsx` import references in storaged and shell have been updated to `.js`.
 
+### node_modules workaround
+Cockpit manages `node_modules` as a git submodule with a hash check.
+Since `package.json` changed, the check fails. Workaround:
+1. `tools/node-modules checkout --force`
+2. `npm install`
+3. The `tools/node-modules` call in `build.js` is commented out
+
 ### Cosmetic file extensions
 3 shell files retain old extensions but contain no React:
 - `pkg/shell/router.jsx`, `pkg/shell/state.tsx`, `pkg/shell/util.tsx`

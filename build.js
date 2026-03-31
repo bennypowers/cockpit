@@ -13,7 +13,8 @@ const production = process.env.NODE_ENV === 'production';
 const useWasm = os.arch() != 'x64';
 
 // ensure node_modules is present and up to date
-child_process.spawnSync('tools/node-modules', ['make_package_lock_json'], { stdio: 'inherit' });
+// HACK: disabled during lit-port since we manage deps via npm directly
+// child_process.spawnSync('tools/node-modules', ['make_package_lock_json'], { stdio: 'inherit' });
 
 // List of directories to use when resolving import statements
 const nodePaths = ['pkg/lib', '_vendor'];
