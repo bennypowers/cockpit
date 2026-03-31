@@ -53,15 +53,34 @@ Production builds, gzipped. Measured 2026-03-31 on `lit-port` vs `main` (46a0f8f
 
 ## Render Performance
 
-Not yet measured. Requires a running cockpit instance with Chrome DevTools
-Performance tracing or Lighthouse. Expected improvements:
+Measured with Chrome DevTools Performance tracing against a live cockpit
+instance (cockpit-ws on localhost, connected to remote host `llama`).
+Both traces on the Overview page with a full reload. No CPU or network
+throttling.
 
-- No virtual DOM diffing (Lit updates only changed DOM nodes directly)
-- No synthetic event system overhead
-- No React reconciler scheduling
-- Web components use native browser custom element lifecycle
-- Shadow DOM isolation prevents style recalculation cascades (for elements
-  that use shadow DOM; PoC uses light DOM for most elements)
+Trace files saved to `docs/lit-port-trace.json.gz` and `docs/react-main-trace.json.gz`.
+
+| Metric | React (main) | Lit (lit-port) | Delta | % faster |
+|---|--:|--:|--:|--:|
+| **LCP** | 336 ms | 273 ms | -63 ms | **19%** |
+| TTFB | 6 ms | 6 ms | 0 | 0% |
+| **Render delay** | 329 ms | 267 ms | -62 ms | **19%** |
+| **CLS** | 0.02 | 0.02 | 0 | same |
+
+### Analysis
+
+- TTFB is identical (same server, same cockpit-ws)
+- The 62ms render delay improvement comes from:
+  - Smaller JS to parse and compile (183K vs 42K gzipped for shell)
+  - No React reconciler/scheduler boot
+  - No virtual DOM diffing -- Lit updates DOM directly
+  - No synthetic event system initialization
+- CLS is identical -- both versions have a small layout shift from the
+  superuser indicator appearing after D-Bus responds
+- INP was not measured (no user interaction during the trace)
+- These are single-run numbers on a fast machine with no throttling.
+  On slower devices or with CPU throttling, the gap would widen since
+  parse/compile time scales with bundle size
 
 ## Build Performance
 
